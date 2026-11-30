@@ -354,5 +354,26 @@ class Solution:
 
         return count
 
+
+class Solution:
+    def removeElement(self, nums: list[int], val: int) -> int:
+        
+        pointer = 0
+        count = 0
+
+        for i in range(len(nums)):
+
+            if (nums[i] != val):
+                count += 1
+                nums[pointer] = nums[i]
+                pointer += 1
+
+        return count
+
+        
+
+
+
+
         
         
