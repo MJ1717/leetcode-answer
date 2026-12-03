@@ -214,4 +214,31 @@ class MinStack:
 # param_4 = obj.getMin()
 
 
-        
+
+class Solution:
+    def evalRPN(self, tokens: list[str]) -> int:
+
+        expression = ['+', '-', '*', '/']
+        stack = []
+
+        for i in range(len(tokens)):
+
+            current = tokens[i]
+
+            if (current not in expression):
+                stack.append(int(current))
+
+            else:
+                second = stack.pop()
+                first = stack.pop()
+
+                if (current == '+'):
+                    stack.append(first + second)
+                elif (current == '-'):
+                    stack.append(first - second)
+                elif (current == '*'):
+                    stack.append(first * second)
+                elif (current == '/'):
+                    stack.append(int(first / second))
+
+        return stack.pop()
