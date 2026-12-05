@@ -251,6 +251,45 @@ class Solution:
 
 
 
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def reverseBetween(self, head: ListNode | None, left: int, right: int) -> ListNode | None:
+
+        dummy = ListNode(0, head)
+        tmp = []
+        count = 0
+        current = dummy
+
+        while (current is not None and count <= right):
+
+            real_next = current.next
+
+            if (count == left - 1):
+                tmp.append(current)
+
+            elif (left <= count <= right):
+                tmp.append(current)
+
+                if (len(tmp) >= 3):
+                    current.next = tmp[-2]
+
+            current = real_next
+            count += 1
+
+        tmp[0].next = tmp[-1]
+        tmp[1].next = current
+
+        return dummy.next
+
+
+
+        
+
+
         
 
 
