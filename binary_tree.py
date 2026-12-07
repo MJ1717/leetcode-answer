@@ -127,4 +127,39 @@ class Solution:
         return True
 
 
+from collections import deque
+
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def hasPathSum(self, root: TreeNode | None, targetSum: int) -> bool:
+        
+        if (root is None):
+            return False
+
+        queue = deque()
+        queue.append((root, root.val))
+
+        while (queue):
+            
+            current_node, current_sum = queue.popleft()
+
+            if (current_node.left is None and current_node.right is None):
+                if (current_sum == targetSum):
+                    return True
+            
+            if (current_node.left is not None):
+                queue.append((current_node.left, current_sum + current_node.left.val))
+
+            if (current_node.right is not None):
+                queue.append((current_node.right, current_sum + current_node.right.val))
+
+        return False
+
+
+
         
