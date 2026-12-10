@@ -154,3 +154,47 @@ class Solution:
                 visited[current].neighbors.append(visited[neighbor])
 
         return visited[node]
+
+
+
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+
+        graph = [ [] for _ in range(numCourses)]
+
+        for courses, pre in prerequisites:
+            graph[courses].append(pre)
+
+        visited = set()
+
+        def dfs(course):
+
+            # cycle
+            if (course in visited):
+                return False
+
+            # no prereq exist
+            if (not graph[course]):
+                return True
+
+            visited.add(course)
+
+            for pre in graph[course]:
+
+                if (dfs(pre) == False):
+                    return False
+
+            visited.remove(course)
+            graph[course] = []
+
+        for course in range(numCourses):
+            if (dfs(course) == False):
+                return False
+
+        return True
+
+        
+
+            
+
+            
