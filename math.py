@@ -55,3 +55,17 @@ class Solution:
                 left = mid + 1
 
         return right
+
+
+
+class Solution:
+    def trailingZeroes(self, n: int) -> int:
+
+        count = 0
+
+        while (n >= 5):
+
+            n = n // 5
+            count += n
+
+        return count
