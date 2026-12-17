@@ -112,4 +112,16 @@ class Solution:
             count += left_over
 
         return count
-        
+
+
+class Solution:
+    def singleNumber(self, nums: list[int]) -> int:
+        ones = 0
+        twos = 0
+
+        for val in nums:
+
+            ones = (ones ^ val) & ~twos
+            twos = (twos ^ val) & ~ones
+
+        return ones
